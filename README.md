@@ -2,7 +2,7 @@
 
 A single-page marketing site for a fictional analytics SaaS ("Apex Live"), built
 as a technical demonstration of Core Web Vitals and Lighthouse-driven
-engineering: React 19 + TypeScript + Vite, no UI framework, no webfonts.
+engineering: React 19 + TypeScript + Vite
 
 ## Stack
 
