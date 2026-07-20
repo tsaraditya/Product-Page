@@ -1,0 +1,30 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Stray intermediate files from image generation (this mounted filesystem
+# doesn't support deleting them, so they're ignored here instead)
+src/assets/images/dashboard-*-full.png
+src/assets/images/avatar-*-192.png
+src/assets/images/dashboard-raw-unused.png
