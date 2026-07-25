@@ -1,4 +1,36 @@
+import { useEffect, useState } from 'react'
+
+const navLinks = [
+  { href: '#features', label: 'Features' },
+  { href: '#product', label: 'Product' },
+  { href: '#pricing', label: 'Pricing' },
+  { href: '#faq', label: 'FAQ' },
+]
+
 export default function Header() {
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  // Close the mobile menu on Escape, and if the viewport grows past the
+  // mobile breakpoint while it's open (e.g. rotating a tablet).
+  useEffect(() => {
+    if (!menuOpen) return
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
+    const mq = window.matchMedia('(min-width: 860px)')
+    const onChange = () => {
+      if (mq.matches) setMenuOpen(false)
+    }
+
+    document.addEventListener('keydown', onKeyDown)
+    mq.addEventListener('change', onChange)
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      mq.removeEventListener('change', onChange)
+    }
+  }, [menuOpen])
+
   return (
     <header className="site-header">
       <div className="container header-inner">
@@ -17,17 +49,53 @@ export default function Header() {
         </a>
 
         <nav className="main-nav" aria-label="Primary">
-          <a href="#features">Features</a>
-          <a href="#product">Product</a>
-          <a href="#pricing">Pricing</a>
-          <a href="#faq">FAQ</a>
+          {navLinks.map((link) => (
+            <a key={link.href} href={link.href}>{link.label}</a>
+          ))}
         </nav>
 
         <div className="header-actions">
           <a href="#pricing" className="btn btn-ghost">Sign in</a>
           <a href="#cta" className="btn btn-primary">Start free trial</a>
         </div>
+
+        <button
+          type="button"
+          className="menu-toggle"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+            {menuOpen ? (
+              <path d="M5 5l12 12M17 5 5 17" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            ) : (
+              <path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            )}
+          </svg>
+        </button>
       </div>
+
+      {menuOpen && (
+        <div className="mobile-menu" id="mobile-menu">
+          <nav className="container mobile-menu-nav" aria-label="Mobile">
+            {navLinks.map((link) => (
+              <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>
+                {link.label}
+              </a>
+            ))}
+            <div className="mobile-menu-actions">
+              <a href="#pricing" className="btn btn-outline btn-block" onClick={() => setMenuOpen(false)}>
+                Sign in
+              </a>
+              <a href="#cta" className="btn btn-primary btn-block" onClick={() => setMenuOpen(false)}>
+                Start free trial
+              </a>
+            </div>
+          </nav>
+        </div>
+      )}
     </header>
   )
 }

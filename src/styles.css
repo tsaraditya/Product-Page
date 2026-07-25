@@ -226,22 +226,72 @@ input {
 }
 
 .header-actions {
-  display: flex;
+  display: none;
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
 }
 
-.header-actions .btn-ghost {
-  display: none;
+/* Hamburger toggle: only ever rendered below the desktop breakpoint,
+   since .mobile-menu takes over navigation there. */
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.menu-toggle:hover {
+  border-color: var(--accent-2);
+}
+
+.mobile-menu {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.mobile-menu-nav {
+  display: flex;
+  flex-direction: column;
+  padding-block: 16px 24px;
+}
+
+.mobile-menu-nav a {
+  padding-block: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.mobile-menu-nav a:hover {
+  color: var(--text);
+}
+
+.mobile-menu-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
 }
 
 @media (min-width: 860px) {
   .main-nav {
     display: flex;
   }
-  .header-actions .btn-ghost {
-    display: inline-flex;
+  .header-actions {
+    display: flex;
+  }
+  .menu-toggle,
+  .mobile-menu {
+    display: none;
   }
 }
 
