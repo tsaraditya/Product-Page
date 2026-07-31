@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
@@ -12,5 +13,11 @@ export default defineConfig({
     // defeating the point of lazy-loading and bloating parse time.
     assetsInlineLimit: 0,
     emptyOutDir: false,
+  },
+  // Smoke-test config for component behavior (not part of the production
+  // build — `vitest` only reads this `test` block, `vite build` ignores it).
+  test: {
+    environment: 'jsdom',
+    setupFiles: ['./src/test/setup.ts'],
   },
 })

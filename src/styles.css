@@ -807,6 +807,21 @@ section {
   }
 }
 
+.cta-confirmation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 460px;
+  margin: 0 auto;
+  font-weight: 600;
+}
+
+.cta-confirmation svg {
+  flex-shrink: 0;
+  color: #0b1220;
+}
+
 /* ------------------------------------------------------------------
    Footer
 ------------------------------------------------------------------- */

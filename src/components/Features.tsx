@@ -11,7 +11,7 @@ const features: Feature[] = [
   {
     icon: IconBolt,
     title: 'Real-time metrics',
-    body: 'Every dashboard updates as events happen &mdash; no waiting on nightly batch jobs to see what shipped last hour.',
+    body: 'Every dashboard updates as events happen — no waiting on nightly batch jobs to see what shipped last hour.',
   },
   {
     icon: IconLayers,
@@ -26,7 +26,7 @@ const features: Feature[] = [
   {
     icon: IconShield,
     title: 'Enterprise-grade security',
-    body: 'SSO, SCIM provisioning, and granular roles ship on every plan &mdash; not locked behind a custom contract.',
+    body: 'SSO, SCIM provisioning, and granular roles ship on every plan — not locked behind a custom contract.',
   },
   {
     icon: IconPuzzle,
